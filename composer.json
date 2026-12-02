@@ -30,7 +30,7 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "classmap": [
-            "app/Patches/ZipStream/File.php"
+            "app/Overrides/ZipStream/File.php"
         ],
         "exclude-from-classmap": [
             "vendor/maennchen/zipstream-php/src/File.php"
@@ -84,6 +84,7 @@
     },
     "config": {
         "optimize-autoloader": true,
+        "platform-check": false,
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
