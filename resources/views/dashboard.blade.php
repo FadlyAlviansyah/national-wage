@@ -341,7 +341,7 @@
                 } else {
                     const list = Array.isArray(data)
                         ? data
-                        : (data.tren || data.riwayat || data.data || Object.values(data).find(v => Array.isArray(v)) || []);
+                        : (data.provinsi?.riwayat || data.riwayat || data.tren || data.data || []);
 
                     const ctxProv = document.getElementById('chartTrenProvinsi').getContext('2d');
                     if (chartTrenProvinsiInstance) chartTrenProvinsiInstance.destroy();
