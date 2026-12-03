@@ -201,10 +201,10 @@
 <body class="min-h-full flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
     <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b-2 border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1920px] mx-auto px-4 sm:px-5 lg:px-6">
             <div class="flex items-center justify-between h-20">
                 
-                <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
                             <i class="fa-solid fa-scale-balanced text-xl"></i>
@@ -218,36 +218,36 @@
                         </div>
                     </a>
 
-                    <nav class="hidden md:flex items-center gap-1">
+                    <nav class="hidden xl:flex items-center gap-0">
                         <a href="{{ route('home') }}" 
-                           class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('home') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('home') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <i class="fa-solid fa-chart-pie mr-1.5 text-xs"></i> Beranda
                         </a>
                         <a href="{{ route('dashboard') }}" 
-                           class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('dashboard') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('dashboard') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <i class="fa-solid fa-chart-line mr-1.5 text-xs"></i> Dashboard
                         </a>
                         <a href="{{ route('datasheet.index') }}" 
-                           class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('datasheet.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('datasheet.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <i class="fa-solid fa-table-list mr-1.5 text-xs"></i> Datasheet
                         </a>
                         <a href="{{ route('scientific-report.index') }}" 
-                           class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('scientific-report.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('scientific-report.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <i class="fa-solid fa-book-bookmark mr-1.5 text-xs"></i> Scientific Report
                         </a>
                         <a href="{{ route('service-api.index') }}" 
-                           class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('service-api.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('service-api.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <i class="fa-solid fa-bolt mr-1.5 text-xs text-sky-600"></i> Service API
                         </a>
 
                         @auth
                             <a href="{{ route('user.index') }}" 
-                               class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('user.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                               class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('user.*') ? 'bg-emerald-50 text-emerald-700 border-2 border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                                 <i class="fa-solid fa-user-circle mr-1.5 text-xs"></i> Profil & Upah
                             </a>
                             @if(Auth::user()->isAdmin())
                                 <a href="{{ route('admin.index') }}" 
-                                   class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ request()->routeIs('admin.*') ? 'bg-amber-50 text-amber-800 border-2 border-amber-300' : 'text-amber-700 hover:bg-amber-50' }}">
+                                   class="shrink-0 whitespace-nowrap px-2 py-2 rounded-xl text-xs 2xl:px-3 2xl:text-sm font-bold transition-all {{ request()->routeIs('admin.*') ? 'bg-amber-50 text-amber-800 border-2 border-amber-300' : 'text-amber-700 hover:bg-amber-50' }}">
                                     <i class="fa-solid fa-shield-halved mr-1.5 text-xs"></i> Panel Admin
                                 </a>
                             @endif
@@ -295,7 +295,7 @@
             </div>
         </div>
 
-        <div class="md:hidden border-t border-slate-200 bg-white px-4 py-2 flex items-center justify-around text-xs font-bold">
+        <div class="xl:hidden border-t border-slate-200 bg-white px-4 py-2 flex items-center justify-around text-xs font-bold">
             <a href="{{ route('home') }}" class="flex flex-col items-center py-1 {{ request()->routeIs('home') ? 'text-emerald-600 font-extrabold' : 'text-slate-600' }}">
                 <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
                 <span>Beranda</span>
