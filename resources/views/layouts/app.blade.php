@@ -204,7 +204,7 @@
         <div class="max-w-[1920px] mx-auto px-4 sm:px-5 lg:px-6">
             <div class="flex items-center justify-between h-20">
                 
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-8">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
                             <i class="fa-solid fa-scale-balanced text-xl"></i>

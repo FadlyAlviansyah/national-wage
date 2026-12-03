@@ -47,7 +47,7 @@ Route::get('/datasheet', [DatasheetController::class, 'index'])->name('datasheet
 Route::get('/datasheet/export', [DatasheetController::class, 'export'])->name('datasheet.export');
 
 Route::get('/service-api', [ServiceApiController::class, 'index'])->name('service-api.index');
-Route::get('/api/service', [ServiceApiController::class, 'getFlexibleData'])->name('service-api.data');
+// Route::get('/api/service', [ServiceApiController::class, 'getFlexibleData'])->name('service-api.data');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

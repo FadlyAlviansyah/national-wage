@@ -227,28 +227,6 @@
         </div>
     </section>
 
-    <!-- SECTION: CONTOH KODE INTEGRASI (CURL, JS, PHP, PYTHON) -->
-    <section class="card-tactile p-6 bg-white space-y-4">
-        <div>
-            <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-code text-emerald-600"></i>
-                Contoh Snippet Integrasi Kode Pemrograman
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">Gunakan cuplikan kode di bawah untuk mengonsumsi API pada aplikasi Anda.</p>
-        </div>
-
-        <div class="flex items-center gap-2 border-b-2 border-slate-100 pb-2">
-            <button type="button" onclick="switchCodeSnippet('curl')" id="tab-curl" class="code-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-900 text-white transition">cURL</button>
-            <button type="button" onclick="switchCodeSnippet('js')" id="tab-js" class="code-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">JavaScript (Fetch)</button>
-            <button type="button" onclick="switchCodeSnippet('php')" id="tab-php" class="code-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">PHP (cURL)</button>
-            <button type="button" onclick="switchCodeSnippet('python')" id="tab-python" class="code-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Python (requests)</button>
-        </div>
-
-        <div class="bg-slate-900 text-slate-200 rounded-2xl p-4 font-mono text-xs overflow-x-auto">
-            <pre id="codeSnippetBox" class="leading-relaxed text-sky-300"></pre>
-        </div>
-    </section>
-
 </div>
 
 @push('scripts')
@@ -321,56 +299,9 @@
         });
     }
 
-    const snippets = {
-        curl: 'curl -X GET "' + baseUrl + '?format=json&type=ump&tahun=2026&limit=10" \\\n  -H "Accept: application/json"',
-        js: '// Mengambil data upah dengan fetch API\n' +
-            'const url = "' + baseUrl + '?format=json&type=ump&tahun=2026&sort=nominal_desc";\n\n' +
-            'fetch(url, {\n' +
-            '  method: "GET",\n' +
-            '  headers: { "Accept": "application/json" }\n' +
-            '})\n' +
-            '.then(response => response.json())\n' +
-            '.then(data => {\n' +
-            '  console.log("Total Hasil:", data.meta.total_results);\n' +
-            '  console.log("Data Upah:", data.data);\n' +
-            '});',
-        php: '// Contoh PHP cURL GET request\n' +
-            '$endpoint = "' + baseUrl + '?format=json&type=ump&tahun=2026";\n\n' +
-            '$ch = curl_init($endpoint);\n' +
-            'curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);\n' +
-            'curl_setopt($ch, CURLOPT_HTTPHEADER, ["Accept: application/json"]);\n' +
-            '$response = curl_exec($ch);\n' +
-            'curl_close($ch);\n\n' +
-            '$result = json_decode($response, true);\n' +
-            'print_r($result["data"]);',
-        python: '# Contoh Python requests GET\n' +
-            'import requests\n\n' +
-            'url = "' + baseUrl + '"\n' +
-            'params = {\n' +
-            '    "format": "json",\n' +
-            '    "type": "ump",\n' +
-            '    "tahun": 2026,\n' +
-            '    "limit": 10\n' +
-            '}\n\n' +
-            'response = requests.get(url, params=params, headers={"Accept": "application/json"})\n' +
-            'data = response.json()\n\n' +
-            'print(f"Total: {data[\'meta\'][\'total_results\']}")\n' +
-            'for item in data[\'data\']:\n' +
-            '    print(f"{item[\'provinsi\'][\'nama\']}: {item[\'nominal_formatted\']}")'
-    };
-
-    function switchCodeSnippet(lang) {
-        document.getElementById('codeSnippetBox').textContent = snippets[lang];
-        document.querySelectorAll('.code-tab').forEach(t => {
-            t.className = "code-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
-        });
-        document.getElementById('tab-' + lang).className = "code-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-900 text-white transition";
-    }
-
     // Initialize on page load
     document.addEventListener('DOMContentLoaded', () => {
         runLiveTest();
-        switchCodeSnippet('curl');
     });
 </script>
 @endpush
